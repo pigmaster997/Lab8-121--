@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>美丽烟台理工校园</title>
+  <style>
+    /* ========== 基础与盒子模型 ========== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+      background: linear-gradient(160deg, #e8f4fc 0%, #f5f0e8 45%, #dceee5 100%);
+      color: #1a2d3d;
+      padding-bottom: 72px;
+      min-height: 100vh;
+    }
+
+    .page-title {
+      text-align: center;
+      padding: 28px 16px 20px;
+      border-bottom: 3px solid rgba(0, 102, 153, 0.35);
+      margin: 0 24px 24px;
+      background-clip: padding-box;
+    }
+
+    .page-title h1 {
+      font-size: 1.75rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: #005580;
+      text-shadow: 1px 1px 0 rgba(255, 255, 255, 0.8);
+      animation: titleGlow 4s ease-in-out infinite alternate;
+    }
+
+    .page-title p {
+      margin-top: 10px;
+      font-size: 0.95rem;
+      color: #3d5a6e;
+      opacity: 0.92;
+    }
+
+    @keyframes titleGlow {
+      from {
+        transform: translateY(0) scale(1);
+        filter: brightness(1);
+      }
+      to {
+        transform: translateY(-2px) scale(1.02);
+        filter: brightness(1.05);
+      }
+    }
+
+    /* ========== 通用：主题区块外壳（盒子模型） ========== */
+    .theme-section {
+      margin: 0 auto 36px;
+      max-width: 960px;
+      padding: 20px 24px 28px;
+      border: 2px solid rgba(0, 86, 128, 0.2);
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.72);
+      box-shadow: 0 8px 28px rgba(0, 60, 90, 0.08);
+    }
+
+    .theme-section h2 {
+      font-size: 1.25rem;
+      color: #004466;
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 2px dashed rgba(0, 102, 153, 0.25);
+    }
+
+    /* 主题一区块标题：鼠标指向时顺时针旋转 45°（2D 变换） */
+    #t1 {
+      display: inline-block;
+      transform-origin: left center;
+      transition: transform 0.45s ease;
+    }
+
+    .theme-float h2#t1:hover {
+      transform: rotate(45deg);
+    }
+
+    .theme-section .tech-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      color: #5a7a8c;
+      margin-bottom: 14px;
+      padding: 4px 10px;
+      border: 1px solid rgba(0, 102, 153, 0.3);
+      border-radius: 20px;
+      background: rgba(232, 244, 252, 0.9);
+    }
+
+    /* ========== 主题一：浮动 + 九宫格 + 2D 动画 ========== */
+    .theme-float .grid-float {
+      overflow: visible;
+      border-radius: 8px;
+      border: 1px solid rgba(0, 102, 153, 0.15);
+    }
+
+    .theme-float .cell {
+      float: left;
+      width: 33.333%;
+      padding: 12px;
+      border: 1px solid rgba(0, 102, 153, 0.12);
+      background: linear-gradient(145deg, #f0faf8, #e6f2fa);
+      min-height: 120px;
+      transition: box-shadow 0.35s ease;
+    }
+
+    .theme-float .cell:nth-child(odd) {
+      background: linear-gradient(145deg, #eef6fc, #eaf5f0);
+    }
+
+    .theme-float .cell:hover {
+      box-shadow: 0 10px 22px rgba(0, 80, 120, 0.12);
+      position: relative;
+      z-index: 1;
+    }
+
+    .theme-float .thumb {
+      margin-bottom: 10px;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 2px solid rgba(0, 102, 153, 0.18);
+      background: #ddeef6;
+    }
+
+    .theme-float .thumb img {
+      display: block;
+      width: 100%;
+      height: 100px;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+
+    /* 九宫格第一行（第 1～3 格）任意图片：悬浮放大 1.5 倍 */
+    .theme-float .grid-float > .cell:nth-child(-n+3) .thumb {
+      overflow: visible;
+    }
+
+    /* 第二行旋转时不被裁切 */
+    .theme-float .grid-float > .cell:nth-child(n+4):nth-child(-n+6) .thumb {
+      overflow: visible;
+    }
+
+    .theme-float .grid-float > .cell:nth-child(-n+3) .thumb img:hover {
+      transform: scale(1.5);
+      position: relative;
+      z-index: 20;
+      box-shadow: 0 12px 28px rgba(0, 60, 90, 0.35);
+    }
+
+    /* 九宫格第二行（第 4～6 格）任意图片：悬浮倾斜 30° */
+    .theme-float .grid-float > .cell:nth-child(n+4):nth-child(-n+6) .thumb img:hover {
+      transform: rotate(30deg);
+      position: relative;
+      z-index: 20;
+      box-shadow: 0 10px 22px rgba(0, 60, 90, 0.28);
+    }
+
+    .theme-float .cell h3 {
+      font-size: 0.95rem;
+      color: #006699;
+      margin-bottom: 8px;
+    }
+
+    .theme-float .cell p {
+      font-size: 0.82rem;
+      line-height: 1.55;
+      color: #456;
+    }
+
+    .theme-float .grid-float::after {
+      content: "";
+      display: table;
+      clear: both;
+    }
+
+    /* ========== 主题二：父相子绝 九宫格 ========== */
+    .theme-abs .grid-abs {
+      position: relative;
+      width: 100%;
+      height: 448px;
+      margin-top: 8px;
+      border-radius: 8px;
+      border: 2px solid rgba(0, 102, 153, 0.25);
+      background: repeating-linear-gradient(
+        90deg,
+        transparent,
+        transparent 31px,
+        rgba(0, 102, 153, 0.06) 31px,
+        rgba(0, 102, 153, 0.06) 32px
+      ),
+      repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 31px,
+        rgba(0, 102, 153, 0.06) 31px,
+        rgba(0, 102, 153, 0.06) 32px
+      ),
+      linear-gradient(180deg, #dfeef8, #e8f5f0);
+      overflow: hidden;
+    }
+
+    .theme-abs .cell-abs {
+      position: absolute;
+      width: 33.333%;
+      height: 33.333%;
+      padding: 8px;
+      border: 1px solid rgba(0, 102, 153, 0.2);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      background: rgba(255, 255, 255, 0.88);
+      transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .theme-abs .cell-abs:hover {
+      transform: scale(1.06) translateZ(0);
+      box-shadow: 0 12px 24px rgba(0, 70, 110, 0.18);
+      z-index: 3;
+    }
+
+    .theme-abs .thumb-abs {
+      flex-shrink: 0;
+      border-radius: 6px;
+      overflow: hidden;
+      margin-bottom: 6px;
+      border: 1px solid rgba(0, 102, 153, 0.15);
+      height: 52px;
+    }
+
+    .theme-abs .thumb-abs img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .theme-abs .cell-abs h3 {
+      font-size: 0.88rem;
+      color: #005577;
+      margin-bottom: 6px;
+    }
+
+    .theme-abs .cell-abs p {
+      font-size: 0.76rem;
+      line-height: 1.45;
+      color: #4a6670;
+    }
+
+    /* 九宫格坐标：行 0/1/2 × 列 0/1/2 */
+    .theme-abs .cell-abs.r0.c0 { top: 0; left: 0; }
+    .theme-abs .cell-abs.r0.c1 { top: 0; left: 33.333%; }
+    .theme-abs .cell-abs.r0.c2 { top: 0; left: 66.666%; }
+    .theme-abs .cell-abs.r1.c0 { top: 33.333%; left: 0; }
+    .theme-abs .cell-abs.r1.c1 { top: 33.333%; left: 33.333%; }
+    .theme-abs .cell-abs.r1.c2 { top: 33.333%; left: 66.666%; }
+    .theme-abs .cell-abs.r2.c0 { top: 66.666%; left: 0; }
+    .theme-abs .cell-abs.r2.c1 { top: 66.666%; left: 33.333%; }
+    .theme-abs .cell-abs.r2.c2 { top: 66.666%; left: 66.666%; }
+
+    /* 主题二装饰性 2D 动画 */
+    @keyframes pulseSoft {
+      0%, 100% { opacity: 0.35; transform: scale(1); }
+      50% { opacity: 0.55; transform: scale(1.08); }
+    }
+
+    .theme-abs .grid-abs::before {
+      content: "";
+      position: absolute;
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(0, 153, 204, 0.25), transparent 70%);
+      top: 8px;
+      right: 12px;
+      pointer-events: none;
+      animation: pulseSoft 3s ease-in-out infinite;
+    }
+
+    /* ========== 主题三：浮动 + 强调 2D 平移旋转 ========== */
+    .theme-motion .cell-motion {
+      float: left;
+      width: 33.333%;
+      padding: 14px;
+      border: 2px solid rgba(46, 139, 87, 0.25);
+      background: linear-gradient(135deg, #f4fcf7, #eef8f4);
+      min-height: 118px;
+      animation: cellFloat 5s ease-in-out infinite;
+    }
+
+    .theme-motion .cell-motion:nth-child(2),
+    .theme-motion .cell-motion:nth-child(8) {
+      animation-delay: 0.6s;
+    }
+
+    .theme-motion .cell-motion:nth-child(3),
+    .theme-motion .cell-motion:nth-child(5),
+    .theme-motion .cell-motion:nth-child(7) {
+      animation-delay: 1.2s;
+    }
+
+    .theme-motion .cell-motion:nth-child(4),
+    .theme-motion .cell-motion:nth-child(6) {
+      animation-delay: 1.8s;
+    }
+
+    @keyframes cellFloat {
+      0%, 100% {
+        transform: translateY(0) rotate(0deg);
+      }
+      25% {
+        transform: translateY(-4px) rotate(0.6deg);
+      }
+      75% {
+        transform: translateY(3px) rotate(-0.6deg);
+      }
+    }
+
+    .theme-motion .cell-motion:hover {
+      animation-play-state: paused;
+      transform: translateY(-6px) rotate(-2deg) scale(1.04);
+      transition: transform 0.3s ease;
+    }
+
+    .theme-motion .thumb-motion {
+      border-radius: 6px;
+      overflow: hidden;
+      margin-bottom: 8px;
+      border: 1px solid rgba(46, 139, 87, 0.3);
+      height: 88px;
+    }
+
+    .theme-motion .thumb-motion img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .theme-motion .cell-motion h3 {
+      font-size: 0.92rem;
+      color: #2e6b4e;
+      margin-bottom: 7px;
+    }
+
+    .theme-motion .cell-motion p {
+      font-size: 0.8rem;
+      line-height: 1.5;
+      color: #3d5c4a;
+    }
+
+    .theme-motion .grid-motion {
+      overflow: hidden;
+      border-radius: 8px;
+    }
+
+    .theme-motion .grid-motion::after {
+      content: "";
+      display: table;
+      clear: both;
+    }
+
+    /* ========== 固定定位页脚 ========== */
+    .site-footer {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 56px;
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px 20px;
+      background: linear-gradient(90deg, #004d73, #006688);
+      color: #e8f4fc;
+      font-size: 0.85rem;
+      border-top: 3px solid rgba(255, 255, 255, 0.25);
+      box-shadow: 0 -4px 18px rgba(0, 40, 60, 0.2);
+      z-index: 1000;
+    }
+
+    .site-footer span {
+      opacity: 0.95;
+    }
+
+    .site-footer strong {
+      font-weight: 600;
+      letter-spacing: 0.06em;
+    }
+  </style>
+</head>
+<body>
+  <header class="page-title">
+    <h1>美丽烟台理工校园</h1>
+
+  </header>
+
+  <!-- 主题一：校园四季风光 —— 浮动布局九宫格 -->
+  <section class="theme-section theme-float" aria-labelledby="t1">
+    <h2 id="t1">主题一 · 校园四季风光</h2>
+    
+    <div class="grid-float">
+      <article class="cell">
+        <div class="thumb">
+          <img src="https://picsum.photos/id/106/480/200" alt="春 · 林荫道与校园绿意" width="480" height="200" loading="lazy" />
+        </div>
+        <h3>春 · 林荫道上</h3>
+        <p>新绿夹道，晨光穿过枝叶，教学楼侧樱花与连翘次第开放。</p>
+      </article>
+      <article class="cell">
+        <div class="thumb">
+          <img src="https://picsum.photos/id/28/480/200" alt="夏 · 湖畔水岸风光" width="480" height="200" loading="lazy" />
+        </div>
+        <h3>夏 · 湖畔微风</h3>
+        <p>湖面波光与长廊相映，课余漫步带走暑气与疲惫。</p>
+      </article>
+      <article class="cell">
+        <div class="thumb">
+          <img src="https://picsum.photos/id/167/480/200" alt="秋 · 林荫金黄" width="480" height="200" loading="lazy" />
+        </div>
+        <h3>秋 · 银杏大道</h3>
+        <p>金黄落叶铺满步道，图书馆外景如诗，正是读书好时节。</p>
+      </article>
+      <article class="cell">
+        <div class="thumb">
+          <img src="https://picsum.photos/id/722/480/200" alt="冬 · 雪景校园" width="480" height="200" loading="lazy" />
+        </div>
+        <h3>冬 · 雪覆屋檐</h3>
+        <p>薄雪轻覆屋顶与草坪，校园静谧而温润，灯火依旧通明。</p>
+      </article>
+      <article class="cell">
+        <div class="thumb">
+          <img src="https://picsum.photos/id/866/480/200" alt="晨曦操场跑道" width="480" height="200" loading="lazy" />
+        </div>
+        <h3>晨曦操场</h3>
+        <p>跑道上的脚步声与口号，是一天活力的开场。</p>
+      </article>
+      <article class="cell">
+        <div class="thumb">
+          <img src="https://picsum.photos/id/792/480/200" alt="黄昏天际与建筑剪影" width="480" height="200" loading="lazy" />
+        </div>
+        <h3>黄昏天际</h3>
+        <p>晚霞染红海天一线，自习归来的背影拉长在广场上。</p>
+      </article>
+      <article class="cell">
+        <div class="thumb">
+          <img src="https://picsum.photos/id/1043/480/200" alt="花坛与步道小品" width="480" height="200" loading="lazy" />
+        </div>
+        <h3>花坛小品</h3>
+        <p>四季轮换的草本与灌木，点缀主干道两侧的观景节点。</p>
+      </article>
+      <article class="cell">
+        <div class="thumb">
+          <img src="https://picsum.photos/id/648/480/200" alt="现代玻璃幕墙建筑" width="480" height="200" loading="lazy" />
+        </div>
+        <h3>玻璃幕墙</h3>
+        <p>现代建筑的通透立面倒映云天，科技与自然环境交融。</p>
+      </article>
+      <article class="cell">
+        <div class="thumb">
+          <img src="https://picsum.photos/id/318/480/200" alt="校园广场与人群" width="480" height="200" loading="lazy" />
+        </div>
+        <h3>校友记忆</h3>
+        <p>每一处转角都可能藏着一届人的青春故事与合影。</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- 主题二：学术建筑空间 —— 父相子绝对位九宫格 -->
+  <section class="theme-section theme-abs" aria-labelledby="t2">
+    <h2 id="t2">主题二 · 学术建筑空间</h2>
+  
+    <div class="grid-abs">
+      <article class="cell-abs r0 c0">
+        <div class="thumb-abs">
+          <img src="https://picsum.photos/id/24/320/160" alt="图书馆书架与阅览" width="320" height="160" loading="lazy" />
+        </div>
+        <h3>图书馆</h3>
+        <p>藏书与自习位并存，安静里孕育思辨。</p>
+      </article>
+      <article class="cell-abs r0 c1">
+        <div class="thumb-abs">
+          <img src="https://picsum.photos/id/180/320/160" alt="实验仪器与台面" width="320" height="160" loading="lazy" />
+        </div>
+        <h3>实验楼</h3>
+        <p>仪器与数据对话，动手验证每一个假设。</p>
+      </article>
+      <article class="cell-abs r0 c2">
+        <div class="thumb-abs">
+          <img src="https://picsum.photos/id/239/320/160" alt="教学楼外观" width="320" height="160" loading="lazy" />
+        </div>
+        <h3>教学楼群</h3>
+        <p>连廊贯通各栋，课间流转从容有序。</p>
+      </article>
+      <article class="cell-abs r1 c0">
+        <div class="thumb-abs">
+          <img src="https://picsum.photos/id/532/320/160" alt="教室座椅与讲台" width="320" height="160" loading="lazy" />
+        </div>
+        <h3>阶梯教室</h3>
+        <p>弧形座位聚焦讲台，大屏与板书交相辉映。</p>
+      </article>
+      <article class="cell-abs r1 c1">
+        <div class="thumb-abs">
+          <img src="https://picsum.photos/id/535/320/160" alt="工作台与手作" width="320" height="160" loading="lazy" />
+        </div>
+        <h3>创客空间</h3>
+        <p>模型、电路与代码在同一屋檐下碰撞灵感。</p>
+      </article>
+      <article class="cell-abs r1 c2">
+        <div class="thumb-abs">
+          <img src="https://picsum.photos/id/145/320/160" alt="录音与播音设备" width="320" height="160" loading="lazy" />
+        </div>
+        <h3>语音实训室</h3>
+        <p>隔声与拾音设计让每一次发音都清晰可辨。</p>
+      </article>
+      <article class="cell-abs r2 c0">
+        <div class="thumb-abs">
+          <img src="https://picsum.photos/id/237/320/160" alt="行政楼前开阔广场" width="320" height="160" loading="lazy" />
+        </div>
+        <h3>行政楼前广场</h3>
+        <p>集会与展览的开放舞台，连接师生日常。</p>
+      </article>
+      <article class="cell-abs r2 c1">
+        <div class="thumb-abs">
+          <img src="https://picsum.photos/id/102/320/160" alt="画室与写生" width="320" height="160" loading="lazy" />
+        </div>
+        <h3>艺术学院工坊</h3>
+        <p>素描、设计与新媒体在同一光谱上延伸。</p>
+      </article>
+      <article class="cell-abs r2 c2">
+        <div class="thumb-abs">
+          <img src="https://picsum.photos/id/453/320/160" alt="室内篮球场" width="320" height="160" loading="lazy" />
+        </div>
+        <h3>体育馆</h3>
+        <p>篮球与羽毛球划破寂静，健康同样是必修课。</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- 主题三：文化与生活 —— 浮动 + 循环 2D 动画 -->
+  <section class="theme-section theme-motion" aria-labelledby="t3">
+    <h2 id="t3">主题三 · 文化与生活</h2>
+    
+    <div class="grid-motion">
+      <article class="cell-motion">
+        <div class="thumb-motion">
+          <img src="https://picsum.photos/id/338/480/200" alt="社团招新摊位" width="480" height="200" loading="lazy" />
+        </div>
+        <h3>社团招新</h3>
+        <p>百团大战摊位林立，兴趣是最好的向导。</p>
+      </article>
+      <article class="cell-motion">
+        <div class="thumb-motion">
+          <img src="https://picsum.photos/id/513/480/200" alt="舞台灯光演出" width="480" height="200" loading="lazy" />
+        </div>
+        <h3>艺术节展演</h3>
+        <p>礼堂灯光亮起，歌声与话剧轮番登场。</p>
+      </article>
+      <article class="cell-motion">
+        <div class="thumb-motion">
+          <img src="https://picsum.photos/id/73/480/200" alt="志愿者在社区服务" width="480" height="200" loading="lazy" />
+        </div>
+        <h3>志愿服务</h3>
+        <p>走出校门进社区，把所学化作点滴善意。</p>
+      </article>
+      <article class="cell-motion">
+        <div class="thumb-motion">
+          <img src="https://picsum.photos/id/429/480/200" alt="食堂美食" width="480" height="200" loading="lazy" />
+        </div>
+        <h3>食堂烟火</h3>
+        <p>家常小炒与地方风味，暖胃也暖心。</p>
+      </article>
+      <article class="cell-motion">
+        <div class="thumb-motion">
+          <img src="https://picsum.photos/id/201/480/200" alt="宿舍书桌台灯" width="480" height="200" loading="lazy" />
+        </div>
+        <h3>宿舍夜谈</h3>
+        <p>台灯下的备考与闲聊，构成最真实的大学生活。</p>
+      </article>
+      <article class="cell-motion">
+        <div class="thumb-motion">
+          <img src="https://picsum.photos/id/452/480/200" alt="草坪与吉他音乐" width="480" height="200" loading="lazy" />
+        </div>
+        <h3>草坪音乐节</h3>
+        <p>吉他弦音响起，星空做顶棚。</p>
+      </article>
+      <article class="cell-motion">
+        <div class="thumb-motion">
+          <img src="https://picsum.photos/id/96/480/200" alt="科创路演展示" width="480" height="200" loading="lazy" />
+        </div>
+        <h3>科创竞赛</h3>
+        <p>路演与答辩锤炼表达，团队磨合见真章。</p>
+      </article>
+      <article class="cell-motion">
+        <div class="thumb-motion">
+          <img src="https://picsum.photos/id/351/480/200" alt="温馨访谈空间" width="480" height="200" loading="lazy" />
+        </div>
+        <h3>心理健康角</h3>
+        <p>沙盘与访谈空间，守护每一种情绪。</p>
+      </article>
+      <article class="cell-motion">
+        <div class="thumb-motion">
+          <img src="https://picsum.photos/id/325/480/200" alt="毕业典礼抛帽" width="480" height="200" loading="lazy" />
+        </div>
+        <h3>毕业季</h3>
+        <p>学士服与抛帽瞬间，山海不负少年行。</p>
+      </article>
+    </div>
+  </section>
+
+
+</body>
+</html>
